@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>studio_drums</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="visuals" class="background-pulse"></div>
+    
+    <div class="container">
+        
+        <!-- Top Corners Info -->
+        <div class="studio-overlay">
+            <div class="meta-info">
+                <h1>colemak_pro_kit_v2</h1>
+            </div>
+            <div class="metro-status">
+                <div class="status-line">
+                    <div class="stat">
+                        <label>bpm</label>
+                        <span id="bpm-val">100</span>
+                    </div>
+                    <div class="stat">
+                        <label>metro</label>
+                        <span id="metro-ind">off</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Center Score Popup Area -->
+        <div id="score-display"></div>
+
+        <!-- Drum Pad Grid -->
+        <div class="drum-set">
+            <!-- Left Hand -->
+            <div class="hand-group left-hand">
+                <h3>left [shell]</h3>
+                <div class="keys-row">
+                    <div data-key="a" class="key"><kbd>a</kbd><span class="sound">tm.hi</span></div>
+                    <div data-key="r" class="key"><kbd>r</kbd><span class="sound">tm.lo</span></div>
+                    <div data-key="s" class="key"><kbd>s</kbd><span class="sound">kick</span></div>
+                    <div data-key="t" class="key"><kbd>t</kbd><span class="sound">snr</span></div>
+                </div>
+            </div>
+
+            <!-- Right Hand -->
+            <div class="hand-group right-hand">
+                <h3>right [cymb]</h3>
+                <div class="keys-row">
+                    <div data-key="n" class="key"><kbd>n</kbd><span class="sound">cl.hh</span></div>
+                    <div data-key="e" class="key"><kbd>e</kbd><span class="sound">op.hh</span></div>
+                    <div data-key="i" class="key"><kbd>i</kbd><span class="sound">ride</span></div>
+                    <div data-key="o" class="key"><kbd>o</kbd><span class="sound">crsh</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Corners -->
+        <div class="modifiers">
+            <div id="accent-mod" class="mod accent-mod">
+                <kbd>space</kbd> <span>accent</span>
+            </div>
+            <div id="ghost-mod" class="mod ghost-mod">
+                <kbd>altgr</kbd> <span>ghost</span>
+            </div>
+        </div>
+
+        <div class="controls-help">
+            <div>enter : metro start/stop</div>
+            <div>arrows : bpm adj</div>
+        </div>
+
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

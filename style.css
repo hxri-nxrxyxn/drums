@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap');
+
+body {
+    font-family: 'Fira Code', 'Courier New', monospace;
+    background: #0a0a0a;
+    color: #888;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    overflow: hidden;
+    text-transform: lowercase;
+}
+
+.background-pulse {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle, #1a1a1a 0%, #050505 80%);
+    opacity: 0;
+    transition: opacity 0.05s;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+
+/* Header / Corners */
+.studio-overlay {
+    position: absolute;
+    top: 2rem;
+    left: 2rem;
+    right: 2rem;
+    display: flex;
+    justify-content: space-between;
+    pointer-events: none; /* Let clicks pass through if needed */
+}
+
+.meta-info, .metro-status {
+    font-size: 0.8rem;
+    color: #444;
+}
+
+h1 {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #333;
+    margin: 0;
+    letter-spacing: -0.5px;
+}
+
+.status-line {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.stat {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.stat label { color: #444; }
+.stat span { color: #888; font-weight: 600; }
+.stat span.active { color: #00ffcc; text-shadow: 0 0 10px rgba(0,255,204,0.4); }
+
+/* Center Stage */
+.drum-set {
+    display: flex;
+    justify-content: center;
+    gap: 4rem;
+    margin-top: -2rem; /* Visual center tweak */
+}
+
+.hand-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hand-group h3 {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: #333;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+}
+
+.keys-row {
+    display: flex;
+    gap: 1rem;
+}
+
+.key {
+    width: 70px;
+    height: 70px;
+    border: 1px solid #333;
+    background: #0f0f0f;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.05s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.key.playing {
+    border-color: #eee;
+    background: #1a1a1a;
+    box-shadow: 0 0 15px rgba(255,255,255,0.1);
+    transform: translateY(2px);
+}
+
+/* Modifiers visual states */
+body.accent-mode .key { border-color: #ff4444; }
+body.accent-mode .key.playing { border-color: #ff4444; box-shadow: 0 0 15px rgba(255,68,68,0.3); }
+
+body.ghost-mode .key { border-color: #44aaff; }
+body.ghost-mode .key.playing { border-color: #44aaff; box-shadow: 0 0 15px rgba(68,170,255,0.3); }
+
+kbd {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: #666;
+    margin-bottom: 0.2rem;
+}
+
+.sound {
+    font-size: 0.6rem;
+    color: #444;
+}
+
+.key.playing kbd { color: #fff; }
+.key.playing .sound { color: #888; }
+
+
+/* Bottom Corners */
+.modifiers {
+    position: absolute;
+    bottom: 2rem;
+    left: 2rem;
+    display: flex;
+    gap: 1.5rem;
+}
+
+.mod {
+    font-size: 0.75rem;
+    color: #444;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: color 0.2s;
+}
+
+.mod.active { color: #eee; }
+.mod.accent-mod.active { color: #ff4444; }
+.mod.ghost-mod.active { color: #44aaff; }
+
+.mod kbd { font-size: 0.8rem; border: 1px solid #333; padding: 2px 6px; border-radius: 3px; color: inherit; margin: 0; }
+
+.controls-help {
+    position: absolute;
+    bottom: 2rem;
+    right: 2rem;
+    text-align: right;
+    font-size: 0.75rem;
+    color: #333;
+    line-height: 1.4;
+}
+
+/* Score Display */
+#score-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 100px;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+.score-pop {
+    font-size: 1.5rem;
+    font-weight: 600;
+    position: absolute;
+    animation: fadeUp 0.6s ease-out forwards;
+}
+
+@keyframes fadeUp {
+    0% { transform: translateY(10px); opacity: 0; }
+    20% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-20px); opacity: 0; }
+}
